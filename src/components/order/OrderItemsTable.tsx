@@ -3,10 +3,10 @@ import { OrderItem } from "@/lib/types";
 
 export function OrderItemsTable({ items }: { items: OrderItem[] }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px] text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
+          <thead className="border-b border-slate-200 bg-slate-100 text-left text-xs uppercase tracking-wide text-slate-600">
             <tr>
               <th className="px-4 py-3 font-medium">№</th>
               <th className="px-4 py-3 font-medium">Позиция заявки</th>
@@ -17,10 +17,10 @@ export function OrderItemsTable({ items }: { items: OrderItem[] }) {
               <th className="px-4 py-3 font-medium">Отгрузка</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
-            {items.map((item) =>
+          <tbody className="divide-y divide-slate-200">
+            {items.map((item, index) =>
               item.status === "pending" ? (
-                <tr key={item.id} className="bg-amber-50/60">
+                <tr key={item.id} className="bg-amber-50">
                   <td className="px-4 py-4 align-top text-slate-500">{item.id}</td>
                   <td className="px-4 py-4 align-top">
                     <p className="font-medium text-slate-900">{item.clientName}</p>
@@ -40,7 +40,10 @@ export function OrderItemsTable({ items }: { items: OrderItem[] }) {
                   <td className="px-4 py-4 align-top text-slate-400">—</td>
                 </tr>
               ) : (
-                <tr key={item.id} className="hover:bg-slate-50">
+                <tr
+                  key={item.id}
+                  className={index % 2 === 0 ? "bg-white" : "bg-slate-50"}
+                >
                   <td className="px-4 py-4 align-top text-slate-500">{item.id}</td>
                   <td className="px-4 py-4 align-top">
                     <p className="font-medium text-slate-900">{item.clientName}</p>
