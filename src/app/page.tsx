@@ -28,83 +28,98 @@ export default function OrderPage() {
   const current = statusConfig[status];
 
   return (
-    <main className="mx-auto max-w-6xl p-4 sm:p-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-sm text-slate-500">Заявка</p>
-          <h1 className="text-2xl font-semibold text-slate-900">№{order.number}</h1>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge status={status} />
-          <PaymentBadge status={order.paymentStatus} />
-        </div>
-      </header>
+    <main className="min-h-screen bg-slate-50 pb-16">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+              Заявка покупателя
+            </p>
+            <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">
+              №{order.number}
+            </h1>
+            <p className="mt-2 max-w-xl text-sm text-slate-600">{current.description}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge status={status} />
+            <PaymentBadge status={order.paymentStatus} />
+          </div>
+        </header>
 
-      <p className="mt-4 text-sm text-slate-600">{current.description}</p>
-      {current.action && (
-        <p className="mt-2 text-sm font-medium text-blue-700">{current.action}</p>
-      )}
+        {current.action && (
+          <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-medium text-blue-800">
+            Требуется действие: {current.action}
+          </div>
+        )}
 
-      <section className="mt-6 grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <PayerCard payer={order.payer} />
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <p className="text-sm text-slate-500">Итог по подобранным позициям</p>
-          <p className="mt-1 text-2xl font-semibold text-slate-900">
-            {formatKopecks(order.totalKopecks)}
-          </p>
-          <p className="mt-2 text-xs text-slate-500">
-            Подобрано {order.processedCount} из {order.totalCount} позиций. Итог может измениться
-            после подбора оставшейся позиции.
-          </p>
-          <a
-            href={order.invoice.url}
-            download
-            className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
-          >
-            Скачать счёт {order.invoice.number}
-          </a>
-          <p className="mt-2 text-xs text-amber-600">{order.invoice.note}</p>
-        </div>
-      </section>
-
-      <section className="mt-8">
-        <h2 className="text-lg font-medium text-slate-900">Позиции заявки</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          {order.processingNote}
-        </p>
-        <div className="mt-3">
-          <OrderItemsTable items={order.items} />
-        </div>
-      </section>
-
-      <section className="mt-8">
-        <h2 className="text-lg font-medium text-slate-900">Этапы обработки</h2>
-        <StatusTimeline current={status} />
-      </section>
-
-      <section className="mt-10 border-t border-slate-200 pt-6">
-        <h2 className="text-sm font-semibold text-slate-900">Демонстрация состояний</h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Переключатель для проверки того, как меняется интерфейс на разных этапах.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {demoStates.map((s) => (
-            <button
-              key={s}
-              onClick={() => setStatus(s)}
-              className={`rounded-full px-3 py-1 text-sm ${
-                status === s
-                  ? "bg-slate-900 text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
+        <section className="mt-8 grid gap-5 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <PayerCard payer={order.payer} />
+          </div>
+          <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <p className="text-sm font-medium text-slate-500">Итог по подобранным позициям</p>
+            <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
+              {formatKopecks(order.totalKopecks)}
+            </p>
+            <p className="mt-2 text-xs text-slate-500">
+              Подобрано {order.processedCount} из {order.totalCount} позиций. Итог может измениться
+              после подбора оставшейся позиции.
+            </p>
+            <a
+              href={order.invoice.url}
+              download
+              className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
             >
-              {statusConfig[s].label}
-            </button>
-          ))}
-        </div>
-      </section>
+              Скачать счёт {order.invoice.number}
+            </a>
+            <p className="mt-3 text-xs text-amber-700">{order.invoice.note}</p>
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+              Позиции заявки
+            </h2>
+            <p className="text-sm text-slate-500">
+              Подобрано {order.processedCount} из {order.totalCount}
+            </p>
+          </div>
+          <p className="mt-1 text-sm text-slate-600">{order.processingNote}</p>
+          <div className="mt-4">
+            <OrderItemsTable items={order.items} />
+          </div>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+            Этапы обработки
+          </h2>
+          <StatusTimeline current={status} />
+        </section>
+
+        <section className="mt-12 rounded-2xl border border-dashed border-slate-300 bg-white p-6">
+          <h2 className="text-sm font-semibold text-slate-900">Демонстрация состояний</h2>
+          <p className="mt-1 text-xs text-slate-500">
+            Переключатель для проверки интерфейса на разных этапах обработки.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {demoStates.map((s) => (
+              <button
+                key={s}
+                onClick={() => setStatus(s)}
+                className={`rounded-full px-3 py-1.5 text-sm font-medium transition ${
+                  status === s
+                    ? "bg-slate-900 text-white"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                {statusConfig[s].label}
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

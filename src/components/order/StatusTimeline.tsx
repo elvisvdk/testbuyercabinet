@@ -14,36 +14,34 @@ export function StatusTimeline({ current }: { current: ProcessingStatus }) {
   const currentStep = statusConfig[current].step;
 
   return (
-    <ol className="mt-4 space-y-3">
+    <ol className="relative mt-4 space-y-6 border-l border-slate-200 pl-6">
       {steps.map((step) => {
         const config = statusConfig[step];
         const done = currentStep > config.step;
         const active = currentStep === config.step;
         return (
-          <li key={step} className="flex items-start gap-3">
+          <li key={step} className="relative">
             <span
-              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs ${
+              className={`absolute -left-[31px] flex h-5 w-5 items-center justify-center rounded-full border-2 text-[10px] font-semibold ${
                 done
                   ? "border-emerald-500 bg-emerald-500 text-white"
                   : active
-                    ? "border-blue-500 bg-blue-500 text-white"
+                    ? "border-blue-600 bg-blue-600 text-white"
                     : "border-slate-300 bg-white text-slate-400"
               }`}
             >
               {done ? "✓" : config.step}
             </span>
-            <div>
-              <p
-                className={`text-sm font-medium ${
-                  active ? "text-blue-700" : done ? "text-slate-900" : "text-slate-400"
-                }`}
-              >
-                {config.label}
-              </p>
-              {(active || done) && (
-                <p className="text-xs text-slate-500">{config.description}</p>
-              )}
-            </div>
+            <p
+              className={`text-sm font-medium ${
+                active ? "text-blue-700" : done ? "text-slate-900" : "text-slate-400"
+              }`}
+            >
+              {config.label}
+            </p>
+            {(active || done) && (
+              <p className="mt-0.5 text-xs text-slate-500">{config.description}</p>
+            )}
           </li>
         );
       })}
